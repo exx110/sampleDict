@@ -1,0 +1,43 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | SampleDict for STL surface sampling             |
+|   \\  /    A nd           |                                                 |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      sampleDict;
+}
+
+type            surfaces;
+libs            (sampling);
+
+enabled         true;
+log             true;
+
+writeControl    writeTime;
+writeInterval   1;
+
+surfaceFormat   vtk;
+
+fields
+(
+    U
+    p
+);
+
+surfaces
+(
+    sampleSurface
+    {
+        type        sampledTriSurfaceMesh;
+        surface     sample.stl;
+        source      boundaryFaces;
+        interpolate true;
+    }
+);
